@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#171b24">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>2027 Tracker</title>
 <style>
 :root{--bg:#f2f4f7;--panel:#fff;--ink:#202633;--muted:#788292;--line:#e6e9ee;--blue:#477de0;--blue-soft:#edf3ff;--green:#16865d;--green-soft:#e9f7f0;--red:#c94e58;--dark:#171b24}
@@ -116,6 +118,11 @@ document.getElementById('exportBtn').onclick=()=>{let blob=new Blob([JSON.string
 document.getElementById('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!Array.isArray(x.transactions)||!Array.isArray(x.workouts))throw Error();if(confirm('Impor backup akan mengganti data saat ini. Lanjutkan?')){data=x;save();alert('Backup berhasil diimpor.')}}catch(err){alert('File backup tidak valid.')}e.target.value=''};
 document.getElementById('clearBtn').onclick=()=>{if(confirm('Yakin ingin menghapus SEMUA catatan? Sebaiknya ekspor backup dahulu.')){data={transactions:[],workouts:[]};save()}};
 render();
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(err => console.warn('Service worker:', err));
+  });
+}
 </script>
 </body>
 </html>
