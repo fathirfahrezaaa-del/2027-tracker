@@ -2,110 +2,114 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#202a38">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171b24">
 <title>2027 Tracker</title>
 <style>
-:root{--bg:#eef1f5;--panel:#fff;--ink:#202a38;--muted:#718096;--line:#e4e9ef;--blue:#3478d4;--green:#159765;--red:#cf5555;--soft:#f5f7fa}
+:root{--bg:#f2f4f7;--panel:#fff;--ink:#202633;--muted:#788292;--line:#e6e9ee;--blue:#477de0;--blue-soft:#edf3ff;--green:#16865d;--green-soft:#e9f7f0;--red:#c94e58;--dark:#171b24}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
-header{background:#202a38;color:white;padding:25px 18px 22px}header .wrap,main{max-width:850px;margin:auto}
-.eyebrow{font-size:11px;letter-spacing:1.8px;color:#b9c7d8;font-weight:700}.hero{display:flex;justify-content:space-between;align-items:center;gap:12px}.hero h1{margin:5px 0;font-size:29px}.hero p{margin:0;color:#c4ceda;font-size:13px}.year{font-size:13px;border:1px solid #536173;border-radius:20px;padding:7px 11px;color:#dce5ef}
-main{padding:16px 14px 40px}.nav{display:flex;gap:8px;overflow:auto;margin:0 0 15px}.nav button{border:0;background:#e0e6ed;color:#425166;border-radius:12px;padding:10px 14px;font-weight:650;white-space:nowrap}.nav button.active{background:var(--ink);color:white}
-.page{display:none}.page.active{display:block}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px;margin-bottom:12px;box-shadow:0 3px 12px #26384d08}.metric-label{font-size:12px;color:var(--muted)}.metric{font-size:24px;font-weight:800;margin:5px 0}.small{font-size:12px;color:var(--muted)}.progress{height:9px;background:#e8edf2;border-radius:99px;overflow:hidden;margin:10px 0}.progress span{height:100%;display:block;background:var(--green);width:0%;border-radius:99px}.blue span{background:var(--blue)}
-h2{font-size:17px;margin:0 0 13px}h3{font-size:14px;margin:0 0 8px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.btn{border:0;border-radius:11px;padding:11px 14px;background:var(--ink);color:white;font-weight:700;cursor:pointer}.btn.green{background:var(--green)}.btn.blue{background:var(--blue)}.btn.light{background:#edf1f5;color:var(--ink)}.btn.danger{background:#fff0f0;color:var(--red)}input,select{width:100%;padding:11px 12px;border:1px solid #dce3ea;border-radius:10px;background:white;color:var(--ink);font:inherit;margin:5px 0 11px}label{font-size:12px;color:#536174;font-weight:650}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.transaction,.workout-item{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);align-items:center}.transaction:last-child,.workout-item:last-child{border:0}.amount-in{color:var(--green);font-weight:750}.amount-out{color:var(--red);font-weight:750}.tag{font-size:11px;border-radius:20px;padding:4px 8px;background:#edf2f7;color:#526174}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.day{background:#f3f6f9;border-radius:10px;text-align:center;padding:9px 2px;font-size:11px;color:#64748b}.day strong{display:block;font-size:13px;color:var(--ink);margin-bottom:3px}.day.done{background:#e2f5eb;color:#087747}.day.done strong{color:#087747}.mutedbox{background:#f6f8fa;border-radius:12px;padding:12px;color:#64748b;font-size:12px;line-height:1.5}.actions{display:flex;gap:8px;flex-wrap:wrap}.empty{color:var(--muted);font-size:13px;padding:12px 0}.foot{text-align:center;color:#8491a2;font-size:11px;margin-top:20px}
-@media(max-width:520px){.metric{font-size:21px}.card{padding:14px}.formgrid{grid-template-columns:1fr}.days{gap:3px}.day{padding:8px 1px}}
+header{background:var(--dark);color:white;padding:25px 18px 22px}.wrap,main{max-width:920px;margin:auto}.eyebrow{font-size:10px;letter-spacing:2px;color:#aab4c5;font-weight:800}.hero{display:flex;justify-content:space-between;align-items:center;gap:12px}.hero h1{margin:6px 0;font-size:29px;letter-spacing:-1px}.hero p{margin:0;color:#b7c0ce;font-size:13px}.year{font-size:12px;border:1px solid #465064;border-radius:30px;padding:8px 11px;color:#e0e6ef;white-space:nowrap}
+main{padding:16px 14px 42px}.nav{display:flex;gap:7px;overflow:auto;margin:0 0 15px;padding-bottom:3px}.nav button{border:1px solid var(--line);background:#fff;color:#586273;border-radius:11px;padding:10px 13px;font-weight:700;white-space:nowrap}.nav button.active{background:var(--dark);border-color:var(--dark);color:#fff}
+.page{display:none}.page.active{display:block}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px;margin-bottom:12px;box-shadow:0 4px 18px #1d29390a}.metric-label{font-size:11px;color:var(--muted);font-weight:750;letter-spacing:.4px}.metric{font-size:25px;font-weight:850;margin:6px 0;letter-spacing:-.7px}.small{font-size:12px;color:var(--muted);line-height:1.5}.progress{height:9px;background:#e9edf3;border-radius:99px;overflow:hidden;margin:11px 0}.progress span{height:100%;display:block;background:var(--green);width:0%;border-radius:99px;transition:width .3s}.progress.blue span{background:var(--blue)}
+h2{font-size:16px;margin:0 0 13px}h3{font-size:14px;margin:0 0 8px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.btn{border:0;border-radius:11px;padding:11px 14px;background:var(--dark);color:white;font-weight:750;cursor:pointer}.btn.green{background:var(--green)}.btn.blue{background:var(--blue)}.btn.light{background:#eef1f5;color:var(--ink)}.btn.danger{background:#fff0f0;color:var(--red)}
+input,select{width:100%;padding:11px 12px;border:1px solid #dce2ea;border-radius:10px;background:white;color:var(--ink);font:inherit;margin:5px 0 11px}label{font-size:12px;color:#536174;font-weight:700}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.transaction,.workout-item{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);align-items:center}.transaction:last-child,.workout-item:last-child{border:0}.amount-in{color:var(--green);font-weight:800}.amount-out{color:var(--red);font-weight:800}.tag{font-size:11px;border-radius:20px;padding:5px 9px;background:#edf1f6;color:#526174;font-weight:700}.tag.blue{background:var(--blue-soft);color:#315fb8}.tag.green{background:var(--green-soft);color:#13734f}
+.mutedbox{background:#f5f7fa;border-radius:12px;padding:12px;color:#687487;font-size:12px;line-height:1.6}.actions{display:flex;gap:8px;flex-wrap:wrap}.empty{color:var(--muted);font-size:13px;padding:12px 0}.foot{text-align:center;color:#8491a2;font-size:11px;margin-top:20px}
+.section-note{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.chart{height:170px;display:flex;align-items:end;gap:8px;padding:12px 2px 0;border-bottom:1px solid var(--line)}.bar-wrap{height:100%;flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:6px;min-width:0}.bar{width:min(100%,28px);min-height:3px;background:#7ea1eb;border-radius:7px 7px 2px 2px}.bar.current{background:var(--blue)}.bar-label{font-size:10px;color:var(--muted)}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.cal-head,.cal-day{text-align:center;font-size:11px;padding:8px 2px}.cal-head{color:var(--muted);font-weight:750}.cal-day{background:#f3f5f8;border-radius:9px;min-height:37px;color:#657184}.cal-day.done{background:#e4f5ec;color:#087747;font-weight:800}.cal-day.rest{background:#edf2fb;color:#4267a9}.cal-day.today{outline:2px solid var(--blue);outline-offset:-2px}.cal-day.blank{background:transparent}
+.achievement{display:flex;gap:11px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}.achievement:last-child{border:0}.medal{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#f0f2f6;font-size:18px;flex:none}.achievement.unlocked .medal{background:#e8f6ef}.achievement b{font-size:13px}.achievement .small{display:block}
+@media(max-width:520px){.metric{font-size:21px}.card{padding:14px}.formgrid{grid-template-columns:1fr}.hero h1{font-size:26px}.year{font-size:10px;padding:7px 9px}.days{gap:3px}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
- <div class="hero"><div><div class="eyebrow">PERSONAL HABIT TRACKER</div><h1>2027 Tracker</h1><p>Bangun kebiasaan. Catat progres.</p></div><div class="year">JAN — DES 2027</div></div>
-</div></header>
+<header><div class="wrap"><div class="hero"><div><div class="eyebrow">PERSONAL HABIT TRACKER</div><h1>2027 Tracker</h1><p>Bangun kebiasaan. Catat progres.</p></div><div class="year">JAN — DES 2027</div></div></div></header>
 <main>
- <nav class="nav">
-  <button class="active" data-page="home">Ringkasan</button><button data-page="saving">Tabungan</button><button data-page="workout">Workout PPL</button><button data-page="history">Riwayat</button>
- </nav>
- <section id="home" class="page active">
-  <div class="grid">
-   <div class="card"><div class="metric-label">TOTAL TABUNGAN</div><div class="metric" id="homeBalance">Rp0</div><div class="small">Target Rp3.000.000</div><div class="progress"><span id="homeSavingBar"></span></div><div class="small" id="homeSavingPct">0% tercapai</div></div>
-   <div class="card"><div class="metric-label">WORKOUT MINGGU INI</div><div class="metric" id="homeWorkout">0 hari</div><div class="small">Target jadwal 5 hari aktif</div><div class="progress blue"><span id="homeWorkoutBar"></span></div><div class="small" id="homeWorkoutPct">0 dari 5 sesi</div></div>
-  </div>
-  <div class="card"><div class="row"><h2>Target 2027</h2><span class="tag">Fokus konsisten</span></div><div class="mutedbox">Tabungan Rp3 juta dan mengikuti jadwal Push–Pull–Legs dengan pemulihan yang cukup. Catatan tersimpan di browser perangkat ini.</div></div>
-  <div class="card"><h2>Jadwal minggu ini</h2><div class="days" id="weekDays"></div></div>
-  <div class="card"><h2>Catatan terakhir</h2><div id="recentHome" class="empty">Belum ada aktivitas. Mulai dengan mencatat tabungan atau workout.</div></div>
- </section>
- <section id="saving" class="page">
-  <div class="card"><div class="metric-label">SALDO TABUNGAN</div><div class="metric" id="savingBalance">Rp0</div><div class="small">Target Rp3.000.000</div><div class="progress"><span id="savingBar"></span></div><div class="row small"><span id="savingPct">0% tercapai</span><span id="savingRemaining">Kurang Rp3.000.000</span></div></div>
-  <div class="card"><h2>Tambah catatan uang</h2>
-   <form id="savingForm">
-    <div class="formgrid"><div><label for="moneyType">Jenis transaksi</label><select id="moneyType"><option value="in">Uang masuk</option><option value="out">Uang keluar</option></select></div><div><label for="moneyDate">Tanggal</label><input id="moneyDate" type="date" required></div></div>
-    <label for="moneyAmount">Jumlah (Rp)</label><input id="moneyAmount" type="number" min="1" step="1" placeholder="Contoh: 4000" required>
-    <label for="moneyNote">Keterangan</label><input id="moneyNote" maxlength="60" placeholder="Contoh: uang jajan / THR">
-    <button class="btn green" type="submit">Simpan transaksi</button>
-   </form>
-  </div>
-  <div class="card"><h2>Riwayat transaksi</h2><div id="transactions" class="empty">Belum ada transaksi.</div></div>
- </section>
- <section id="workout" class="page">
-  <div class="card"><div class="row"><h2>Program mingguan</h2><span class="tag">Tanpa alat</span></div>
-   <div class="workout-item"><div><b>Senin · Push A</b><div class="small">Push-up, knee push-up, pike push-up ringan, plank</div></div><span class="tag">Push</span></div>
-   <div class="workout-item"><div><b>Selasa · Pull A</b><div class="small">Reverse snow angel, Y-T-W raises, biceps curl tahan sendiri, bird dog</div></div><span class="tag">Pull</span></div>
-   <div class="workout-item"><div><b>Rabu · Rest</b><div class="small">Pemulihan</div></div><span class="tag">Rest</span></div>
-   <div class="workout-item"><div><b>Kamis · Push B</b><div class="small">Incline push-up, push-up, shoulder taps, dead bug</div></div><span class="tag">Push</span></div>
-   <div class="workout-item"><div><b>Jumat · Pull B</b><div class="small">Y raises, reverse snow angel, biceps curl tahan sendiri, superman hold</div></div><span class="tag">Pull</span></div>
-   <div class="workout-item"><div><b>Sabtu · Legs</b><div class="small">Squat, reverse lunge, glute bridge, calf raises, wall sit</div></div><span class="tag">Legs</span></div>
-   <div class="workout-item"><div><b>Minggu · Rest</b><div class="small">Pemulihan</div></div><span class="tag">Rest</span></div>
-   <div class="mutedbox">Mulai ringan, utamakan teknik, dan jangan memaksakan latihan saat nyeri atau sakit. Tanpa alat, latihan tarik untuk punggung dan bisep terbatas; gerakan Pull di atas bukan pengganti sempurna gerakan tarik berbeban.</div>
-  </div>
-  <div class="card"><h2>Catat sesi workout</h2>
-   <form id="workoutForm">
-    <div class="formgrid"><div><label for="workDate">Tanggal latihan</label><input id="workDate" type="date" required></div><div><label for="workType">Jenis latihan</label><select id="workType"><option value="Push A">Push A</option><option value="Pull A">Pull A</option><option value="Rest">Rest / pemulihan</option><option value="Push B">Push B</option><option value="Pull B">Pull B</option><option value="Legs">Legs</option><option value="Aktivitas ringan">Aktivitas ringan</option></select></div></div>
-    <div class="formgrid"><div><label for="workDuration">Durasi (menit)</label><input id="workDuration" type="number" min="1" max="180" placeholder="Contoh: 30"></div><div><label for="workNote">Catatan (opsional)</label><input id="workNote" maxlength="80" placeholder="Contoh: 2 set"></div></div>
-    <button class="btn blue" type="submit">Simpan workout</button>
-   </form>
-  </div>
-  <div class="card"><h2>Riwayat workout</h2><div id="workoutsList" class="empty">Belum ada sesi workout.</div></div>
- </section>
- <section id="history" class="page">
-  <div class="card"><h2>Backup dan pemulihan data</h2><p class="small">Simpan salinan data sebagai file JSON agar bisa dipindahkan atau dipulihkan di browser lain.</p><div class="actions"><button class="btn" id="exportBtn">Ekspor backup</button><label class="btn light" for="importFile" style="cursor:pointer">Impor backup</label><input id="importFile" type="file" accept="application/json" style="display:none"></div></div>
-  <div class="card"><h2>Semua aktivitas</h2><div id="allHistory" class="empty">Belum ada aktivitas.</div></div>
-  <div class="card"><h2>Pengaturan data</h2><p class="small">Data disimpan secara lokal pada browser/perangkat ini. Menghapus data browser atau berganti perangkat dapat menghilangkan catatan jika belum membuat backup.</p><button class="btn danger" id="clearBtn">Hapus semua data</button></div>
- </section>
- <div class="foot">2027 Tracker · Data pribadi tersimpan di perangkat ini</div>
+<nav class="nav">
+<button class="active" data-page="home">Ringkasan</button><button data-page="saving">Tabungan</button><button data-page="workout">Workout PPL</button><button data-page="history">Riwayat</button>
+</nav>
+<section id="home" class="page active">
+<div class="grid">
+<div class="card"><div class="metric-label">TOTAL TABUNGAN</div><div class="metric" id="homeBalance">Rp0</div><div class="small">Target Rp3.000.000</div><div class="progress"><span id="homeSavingBar"></span></div><div class="small" id="homeSavingPct">0% tercapai</div></div>
+<div class="card"><div class="metric-label">WORKOUT MINGGU INI</div><div class="metric" id="homeWorkout">0 sesi</div><div class="small">Target konsistensi 3 sesi/minggu</div><div class="progress blue"><span id="homeWorkoutBar"></span></div><div class="small" id="homeWorkoutPct">0 dari 3 sesi</div></div>
+</div>
+<div class="card"><div class="row"><h2>Target 2027</h2><span class="tag">Fokus konsisten</span></div><div class="mutedbox">Kumpulkan tabungan Rp3 juta dan bangun kebiasaan latihan yang seimbang. Hari istirahat juga bagian dari program.</div></div>
+<div class="card"><div class="section-note"><h2>Perkembangan tabungan</h2><span class="tag blue">Per bulan</span></div><div class="chart" id="savingChart"></div><div class="small" id="chartCaption">Grafik akan terisi setelah kamu mencatat transaksi.</div></div>
+<div class="card"><h2>Kalender bulan ini</h2><div class="calendar" id="homeCalendar"></div><div class="small" style="margin-top:9px">Hijau = latihan · Biru = istirahat yang dicatat</div></div>
+<div class="card"><h2>Pencapaian</h2><div id="achievements"></div></div>
+<div class="card"><h2>Aktivitas terakhir</h2><div id="recentHome" class="empty">Belum ada aktivitas. Mulai dengan mencatat tabungan atau workout.</div></div>
+</section>
+<section id="saving" class="page">
+<div class="card"><div class="metric-label">SALDO TABUNGAN</div><div class="metric" id="savingBalance">Rp0</div><div class="small">Target Rp3.000.000</div><div class="progress"><span id="savingBar"></span></div><div class="row small"><span id="savingPct">0% tercapai</span><span id="savingRemaining">Kurang Rp3.000.000</span></div></div>
+<div class="card"><h2>Tambah catatan uang</h2><form id="savingForm">
+<div class="formgrid"><div><label for="moneyType">Jenis transaksi</label><select id="moneyType"><option value="in">Uang masuk</option><option value="out">Uang keluar</option></select></div><div><label for="moneyDate">Tanggal</label><input id="moneyDate" type="date" required></div></div>
+<label for="moneyAmount">Jumlah (Rp)</label><input id="moneyAmount" type="number" min="1" step="1" placeholder="Contoh: 4000" required>
+<label for="moneyNote">Keterangan</label><input id="moneyNote" maxlength="60" placeholder="Contoh: uang jajan / THR">
+<button class="btn green" type="submit">Simpan transaksi</button></form></div>
+<div class="card"><h2>Riwayat transaksi</h2><div id="transactions" class="empty">Belum ada transaksi.</div></div>
+</section>
+<section id="workout" class="page">
+<div class="card"><div class="row"><h2>Program mingguan</h2><span class="tag">Tanpa alat</span></div>
+<div class="workout-item"><div><b>Senin · Push A</b><div class="small">Push-up sesuai kemampuan, knee push-up, plank</div></div><span class="tag blue">Push</span></div>
+<div class="workout-item"><div><b>Selasa · Pull A</b><div class="small">Reverse snow angel, Y-T-W raises, bird dog</div></div><span class="tag blue">Pull</span></div>
+<div class="workout-item"><div><b>Rabu · Rest</b><div class="small">Pemulihan atau jalan santai</div></div><span class="tag">Rest</span></div>
+<div class="workout-item"><div><b>Kamis · Push B</b><div class="small">Incline push-up, shoulder taps, dead bug</div></div><span class="tag blue">Push</span></div>
+<div class="workout-item"><div><b>Jumat · Pull B</b><div class="small">Y raises, reverse snow angel, superman hold</div></div><span class="tag blue">Pull</span></div>
+<div class="workout-item"><div><b>Sabtu · Legs</b><div class="small">Squat, reverse lunge, glute bridge, calf raises</div></div><span class="tag blue">Legs</span></div>
+<div class="workout-item"><div><b>Minggu · Rest</b><div class="small">Pemulihan</div></div><span class="tag">Rest</span></div>
+<div class="mutedbox">Mulai dengan gerakan yang nyaman, utamakan teknik, dan beri tubuh waktu pulih. Tidak perlu mengejar target jika sedang lelah, sakit, atau nyeri. Tanpa alat, latihan tarik untuk punggung memang terbatas.</div>
+</div>
+<div class="card"><h2>Catat sesi workout</h2><form id="workoutForm">
+<div class="formgrid"><div><label for="workDate">Tanggal latihan</label><input id="workDate" type="date" required></div><div><label for="workType">Jenis latihan</label><select id="workType"><option value="Push A">Push A</option><option value="Pull A">Pull A</option><option value="Rest">Rest / pemulihan</option><option value="Push B">Push B</option><option value="Pull B">Pull B</option><option value="Legs">Legs</option><option value="Aktivitas ringan">Aktivitas ringan</option></select></div></div>
+<div class="formgrid"><div><label for="workDuration">Durasi (menit)</label><input id="workDuration" type="number" min="1" max="180" placeholder="Contoh: 30"></div><div><label for="workNote">Catatan (opsional)</label><input id="workNote" maxlength="80" placeholder="Contoh: latihan ringan"></div></div>
+<button class="btn blue" type="submit">Simpan workout</button></form></div>
+<div class="card"><h2>Riwayat workout</h2><div id="workoutsList" class="empty">Belum ada sesi workout.</div></div>
+</section>
+<section id="history" class="page">
+<div class="card"><h2>Backup dan pemulihan data</h2><p class="small">Ekspor salinan data ke file JSON secara berkala. Impor backup akan mengganti data yang sedang tersimpan.</p><div class="actions"><button class="btn" id="exportBtn">Ekspor backup</button><label class="btn light" for="importFile" style="cursor:pointer">Impor backup</label><input id="importFile" type="file" accept="application/json" style="display:none"></div></div>
+<div class="card"><h2>Semua aktivitas</h2><div id="allHistory" class="empty">Belum ada aktivitas.</div></div>
+<div class="card"><h2>Pengaturan data</h2><p class="small">Data tersimpan lokal di browser/perangkat ini, bukan otomatis tersinkron ke akun. Jangan hapus data browser sebelum membuat backup.</p><button class="btn danger" id="clearBtn">Hapus semua data</button></div>
+</section>
+<div class="foot">2027 Tracker · Catatan pribadi di perangkat ini</div>
 </main>
 <script>
-const KEY='tracker2027_v1', TARGET=3000000;
+const KEY='tracker2027_v1',TARGET=3000000;
 let data=load();
-function load(){try{return JSON.parse(localStorage.getItem(KEY))||{transactions:[],workouts:[]}}catch(e){return {transactions:[],workouts:[]}}}
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&Array.isArray(x.transactions)&&Array.isArray(x.workouts))return x;}catch(e){}return{transactions:[],workouts:[]}}
 function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
 function rupiah(n){return new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n)}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function dateNow(){return new Date().toISOString().slice(0,10)}
-function pretty(d){if(!d)return '-';return new Date(d+'T00:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})}
-function balance(){return data.transactions.reduce((a,t)=>a+(t.type==='in'?t.amount:-t.amount),0)}
+function dateNow(){const d=new Date(),off=d.getTimezoneOffset();return new Date(d.getTime()-off*60000).toISOString().slice(0,10)}
+function pretty(d){if(!d)return'-';return new Date(d+'T00:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})}
+function balance(){return data.transactions.reduce((a,t)=>a+(t.type==='in'?Number(t.amount):-Number(t.amount)),0)}
 function weekStart(d=new Date()){let x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x}
 function inCurrentWeek(s){let d=new Date(s+'T00:00:00'),start=weekStart(),end=new Date(start);end.setDate(end.getDate()+7);return d>=start&&d<end}
 function workoutCount(){return data.workouts.filter(w=>w.type!=='Rest'&&inCurrentWeek(w.date)).length}
+function monthBalance(y,m){return data.transactions.filter(t=>{let d=new Date(t.date+'T00:00:00');return d.getFullYear()===y&&d.getMonth()===m}).reduce((a,t)=>a+(t.type==='in'?Number(t.amount):-Number(t.amount)),0)}
+function renderChart(){let now=new Date();if(now.getFullYear()<2027)now=new Date(2027,0,1);let months=[];for(let i=5;i>=0;i--){let d=new Date(now.getFullYear(),now.getMonth()-i,1);months.push({label:d.toLocaleDateString('id-ID',{month:'short'}),value:monthBalance(d.getFullYear(),d.getMonth()),current:i===0})}
+let max=Math.max(1,...months.map(x=>Math.max(0,x.value)));document.getElementById('savingChart').innerHTML=months.map(x=>`<div class="bar-wrap"><div class="bar ${x.current?'current':''}" style="height:${Math.max(3,Math.max(0,x.value)/max*125)}px" title="${rupiah(x.value)}"></div><div class="bar-label">${x.label}</div></div>`).join('');
+document.getElementById('chartCaption').textContent=data.transactions.length?'Batang menunjukkan saldo bersih transaksi pada masing-masing bulan.':'Grafik akan terisi setelah kamu mencatat transaksi.'}
+function renderCalendar(){let actualNow=new Date(),now=actualNow.getFullYear()<2027?new Date(2027,0,1):actualNow,y=now.getFullYear(),m=now.getMonth(),first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate(),labels=['Min','Sen','Sel','Rab','Kam','Jum','Sab'],out=labels.map(x=>`<div class="cal-head">${x}</div>`).join('');for(let i=0;i<first;i++)out+='<div class="cal-day blank"></div>';for(let d=1;d<=days;d++){let iso=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`,entries=data.workouts.filter(w=>w.date===iso),done=entries.some(w=>w.type!=='Rest'),rest=!done&&entries.length>0;out+=`<div class="cal-day ${done?'done':rest?'rest':''} ${actualNow.getFullYear()===y&&actualNow.getMonth()===m&&d===actualNow.getDate()?'today':''}">${d}</div>`}document.getElementById('homeCalendar').innerHTML=out}
+function renderAchievements(){let b=balance(),total=data.workouts.filter(w=>w.type!=='Rest').length,items=[['🎯','Mulai menabung','Catat transaksi pertama',data.transactions.some(t=>t.type==='in')],['💰','Tabungan Rp500 ribu','Saldo mencapai Rp500.000',b>=500000],['🏁','Target Rp3 juta','Saldo mencapai Rp3.000.000',b>=TARGET],['💪','Latihan pertama','Simpan sesi workout pertama',total>=1],['🔥','10 sesi latihan','Kumpulkan 10 sesi workout',total>=10],['⭐','25 sesi latihan','Kumpulkan 25 sesi workout',total>=25]];document.getElementById('achievements').innerHTML=items.map(a=>`<div class="achievement ${a[3]?'unlocked':''}"><div class="medal">${a[0]}</div><div><b>${a[1]}</b><span class="small">${a[2]} · ${a[3]?'Tercapai':'Belum tercapai'}</span></div></div>`).join('')}
 function render(){
- const b=balance(),pct=Math.max(0,Math.min(100,b/TARGET*100)),wc=workoutCount();
- document.getElementById('homeBalance').textContent=rupiah(b);document.getElementById('savingBalance').textContent=rupiah(b);
- document.getElementById('homeSavingBar').style.width=pct+'%';document.getElementById('savingBar').style.width=pct+'%';
- document.getElementById('homeSavingPct').textContent=pct.toFixed(1)+'% tercapai';document.getElementById('savingPct').textContent=pct.toFixed(1)+'% tercapai';
- document.getElementById('savingRemaining').textContent='Kurang '+rupiah(Math.max(0,TARGET-b));
- document.getElementById('homeWorkout').textContent=wc+' hari';document.getElementById('homeWorkoutBar').style.width=Math.min(100,wc/5*100)+'%';document.getElementById('homeWorkoutPct').textContent=wc+' dari 5 sesi';
- const days=['Sen','Sel','Rab','Kam','Jum','Sab','Min'],ws=weekStart();
- document.getElementById('weekDays').innerHTML=days.map((d,i)=>{let dt=new Date(ws);dt.setDate(dt.getDate()+i);let iso=dt.toISOString().slice(0,10),done=data.workouts.some(w=>w.date===iso&&w.type!=='Rest');return `<div class="day ${done?'done':''}"><strong>${d}</strong>${dt.getDate()}</div>`}).join('');
- const tx=[...data.transactions].sort((a,b)=>b.date.localeCompare(a.date)),wk=[...data.workouts].sort((a,b)=>b.date.localeCompare(a.date));
- document.getElementById('transactions').innerHTML=tx.length?tx.map(t=>`<div class="transaction"><div><b>${esc(t.note|| (t.type==='in'?'Uang masuk':'Uang keluar'))}</b><div class="small">${pretty(t.date)}</div></div><div class="${t.type==='in'?'amount-in':'amount-out'}">${t.type==='in'?'+':'−'}${rupiah(t.amount)} <button class="btn danger" style="padding:5px 8px;margin-left:5px" onclick="deleteTx('${t.id}')">×</button></div></div>`).join(''):'<div class="empty">Belum ada transaksi.</div>';
- document.getElementById('workoutsList').innerHTML=wk.length?wk.map(w=>`<div class="transaction"><div><b>${esc(w.type)}</b><div class="small">${pretty(w.date)}${w.duration?' · '+w.duration+' menit':''}${w.note?' · '+esc(w.note):''}</div></div><button class="btn danger" style="padding:5px 8px" onclick="deleteWorkout('${w.id}')">×</button></div>`).join(''):'<div class="empty">Belum ada sesi workout.</div>';
- let all=[...tx.map(x=>({...x,kind:'Tabungan',label:x.note|| (x.type==='in'?'Uang masuk':'Uang keluar'),value:(x.type==='in'?'+':'−')+rupiah(x.amount)})),...wk.map(x=>({...x,kind:'Workout',label:x.type,value:(x.duration||0)+' menit'}))].sort((a,b)=>b.date.localeCompare(a.date));
- document.getElementById('allHistory').innerHTML=all.length?all.map(x=>`<div class="transaction"><div><b>${esc(x.label)}</b><div class="small">${x.kind} · ${pretty(x.date)}</div></div><b>${esc(x.value)}</b></div>`).join(''):'<div class="empty">Belum ada aktivitas.</div>';
- let recent=all.slice(0,3);document.getElementById('recentHome').innerHTML=recent.length?recent.map(x=>`<div class="transaction"><div><b>${esc(x.label)}</b><div class="small">${x.kind} · ${pretty(x.date)}</div></div><span class="small">${pretty(x.date)}</span></div>`).join(''):'<div class="empty">Belum ada aktivitas. Mulai dengan mencatat tabungan atau workout.</div>';
+let b=balance(),pct=Math.max(0,Math.min(100,b/TARGET*100)),wc=workoutCount();
+document.getElementById('homeBalance').textContent=rupiah(b);document.getElementById('savingBalance').textContent=rupiah(b);
+document.getElementById('homeSavingBar').style.width=pct+'%';document.getElementById('savingBar').style.width=pct+'%';
+document.getElementById('homeSavingPct').textContent=pct.toFixed(1)+'% tercapai';document.getElementById('savingPct').textContent=pct.toFixed(1)+'% tercapai';
+document.getElementById('savingRemaining').textContent='Kurang '+rupiah(Math.max(0,TARGET-b));
+document.getElementById('homeWorkout').textContent=wc+' sesi';document.getElementById('homeWorkoutBar').style.width=Math.min(100,wc/3*100)+'%';document.getElementById('homeWorkoutPct').textContent=wc+' dari 3 sesi';
+let tx=[...data.transactions].sort((a,b)=>b.date.localeCompare(a.date)),wk=[...data.workouts].sort((a,b)=>b.date.localeCompare(a.date));
+document.getElementById('transactions').innerHTML=tx.length?tx.map(t=>`<div class="transaction"><div><b>${esc(t.note||(t.type==='in'?'Uang masuk':'Uang keluar'))}</b><div class="small">${pretty(t.date)}</div></div><div class="${t.type==='in'?'amount-in':'amount-out'}">${t.type==='in'?'+':'−'}${rupiah(t.amount)} <button class="btn danger" style="padding:5px 8px;margin-left:5px" onclick="deleteTx('${t.id}')">×</button></div></div>`).join(''):'<div class="empty">Belum ada transaksi.</div>';
+document.getElementById('workoutsList').innerHTML=wk.length?wk.map(w=>`<div class="transaction"><div><b>${esc(w.type)}</b><div class="small">${pretty(w.date)}${w.duration?' · '+w.duration+' menit':''}${w.note?' · '+esc(w.note):''}</div></div><button class="btn danger" style="padding:5px 8px" onclick="deleteWorkout('${w.id}')">×</button></div>`).join(''):'<div class="empty">Belum ada sesi workout.</div>';
+let all=[...tx.map(x=>({...x,kind:'Tabungan',label:x.note||(x.type==='in'?'Uang masuk':'Uang keluar'),value:(x.type==='in'?'+':'−')+rupiah(x.amount)})),...wk.map(x=>({...x,kind:'Workout',label:x.type,value:(x.duration||0)+' menit'}))].sort((a,b)=>b.date.localeCompare(a.date));
+document.getElementById('allHistory').innerHTML=all.length?all.map(x=>`<div class="transaction"><div><b>${esc(x.label)}</b><div class="small">${x.kind} · ${pretty(x.date)}</div></div><b>${esc(x.value)}</b></div>`).join(''):'<div class="empty">Belum ada aktivitas.</div>';
+document.getElementById('recentHome').innerHTML=all.length?all.slice(0,3).map(x=>`<div class="transaction"><div><b>${esc(x.label)}</b><div class="small">${x.kind} · ${pretty(x.date)}</div></div><span class="small">${pretty(x.date)}</span></div>`).join(''):'<div class="empty">Belum ada aktivitas. Mulai dengan mencatat tabungan atau workout.</div>';
+renderChart();renderCalendar();renderAchievements();
 }
 function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 document.querySelectorAll('.nav button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b===btn));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===btn.dataset.page))}));
 document.getElementById('moneyDate').value=dateNow();document.getElementById('workDate').value=dateNow();
-document.getElementById('savingForm').addEventListener('submit',e=>{e.preventDefault();let amount=Number(document.getElementById('moneyAmount').value);if(!Number.isFinite(amount)||amount<=0)return alert('Masukkan jumlah yang benar.');data.transactions.push({id:id(),type:document.getElementById('moneyType').value,date:document.getElementById('moneyDate').value,amount,note:document.getElementById('moneyNote').value.trim()});e.target.reset();document.getElementById('moneyDate').value=dateNow();save()});
-document.getElementById('workoutForm').addEventListener('submit',e=>{e.preventDefault();let type=document.getElementById('workType').value;if(type==='Rest'&&!confirm('Catat hari istirahat?'))return;data.workouts.push({id:id(),date:document.getElementById('workDate').value,type,duration:Number(document.getElementById('workDuration').value)||0,note:document.getElementById('workNote').value.trim()});e.target.reset();document.getElementById('workDate').value=dateNow();save()});
+document.getElementById('savingForm').addEventListener('submit',e=>{e.preventDefault();let amount=Number(document.getElementById('moneyAmount').value),date=document.getElementById('moneyDate').value;if(!Number.isFinite(amount)||amount<=0||!date)return alert('Periksa tanggal dan jumlah transaksi.');data.transactions.push({id:id(),type:document.getElementById('moneyType').value,date,amount,note:document.getElementById('moneyNote').value.trim()});e.target.reset();document.getElementById('moneyDate').value=dateNow();save()});
+document.getElementById('workoutForm').addEventListener('submit',e=>{e.preventDefault();let type=document.getElementById('workType').value,date=document.getElementById('workDate').value;if(!date)return alert('Pilih tanggal latihan.');if(type==='Rest'&&!confirm('Catat hari istirahat?'))return;data.workouts.push({id:id(),date,type,duration:Number(document.getElementById('workDuration').value)||0,note:document.getElementById('workNote').value.trim()});e.target.reset();document.getElementById('workDate').value=dateNow();save()});
 window.deleteTx=id=>{if(confirm('Hapus transaksi ini?')){data.transactions=data.transactions.filter(x=>x.id!==id);save()}};
 window.deleteWorkout=id=>{if(confirm('Hapus catatan workout ini?')){data.workouts=data.workouts.filter(x=>x.id!==id);save()}};
 document.getElementById('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='backup-2027-tracker.json';a.click();URL.revokeObjectURL(a.href)};
